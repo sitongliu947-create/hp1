@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>羊皮纸来信 · 霍格沃茨角色聊天</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app">
+
+  <!-- 侧边栏：对话列表 -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">✦</span>
+      <div>
+        <h1>羊皮纸来信</h1>
+        <p>霍格沃茨角色聊天室</p>
+      </div>
+    </div>
+
+    <button id="btnNewChat" class="btn-primary">+ 新建对话</button>
+
+    <div class="conv-list" id="convList"></div>
+
+    <div class="apikey-box">
+      <label for="apiKeyInput">DeepSeek API Key</label>
+      <input id="apiKeyInput" type="password" placeholder="sk-..." autocomplete="off" />
+      <p class="hint">仅保存在你的浏览器本地，不会上传到任何第三方</p>
+    </div>
+  </aside>
+
+  <!-- 主区域 -->
+  <main class="main">
+
+    <!-- 设置面板（新建对话时显示） -->
+    <section id="setupPanel" class="setup-panel">
+      <h2>开一封新的来信</h2>
+
+      <div class="mode-tabs">
+        <button class="mode-tab active" data-mode="single">单聊</button>
+        <button class="mode-tab" data-mode="group">群聊</button>
+      </div>
+
+      <!-- 单聊配置 -->
+      <div id="singleSetup" class="setup-block">
+        <div class="field">
+          <label>选择角色</label>
+          <div id="charGrid" class="char-grid"></div>
+        </div>
+        <div class="field">
+          <label>时间线</label>
+          <select id="stageSelect"></select>
+        </div>
+        <div class="field">
+          <label>关系</label>
+          <select id="relSelect"></select>
+          <p id="relHint" class="hint"></p>
+        </div>
+        <button id="btnStartSingle" class="btn-primary">开始这段对话</button>
+      </div>
+
+      <!-- 群聊配置 -->
+      <div id="groupSetup" class="setup-block hidden">
+        <div class="field">
+          <label>选择群聊成员（建议2~4人）</label>
+          <div id="groupCharGrid" class="char-grid multi"></div>
+        </div>
+        <div id="groupMemberConfigs" class="group-member-configs"></div>
+        <button id="btnStartGroup" class="btn-primary">创建群聊</button>
+      </div>
+    </section>
+
+    <!-- 聊天面板 -->
+    <section id="chatPanel" class="chat-panel hidden">
+      <header class="chat-header">
+        <div>
+          <h2 id="chatTitle">对话</h2>
+          <p id="chatSubtitle" class="hint"></p>
+        </div>
+        <button id="btnBack" class="btn-ghost">← 返回设置</button>
+      </header>
+
+      <div id="messages" class="messages"></div>
+
+      <form id="sendForm" class="send-form">
+        <input id="msgInput" type="text" placeholder="写下你的第一句话…" autocomplete="off" />
+        <button type="submit" class="btn-primary">发送</button>
+      </form>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
